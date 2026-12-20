@@ -4,6 +4,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -161,5 +162,15 @@ class TrieTest {
         trie.insert("apple");
 
         assertTrue(trie.startsWith(""));
+    }
+
+    @Test
+    void testAutocompleteNullPrefix() {
+        trie.insert("apple");
+
+        List<String> results = trie.autocomplete(null);
+
+        assertNotNull(results);
+        assertTrue(results.isEmpty());
     }
 }
