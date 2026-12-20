@@ -1,10 +1,5 @@
 package com.lexi;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-
 public class Main {
     public static void main(String[] args) {
         Trie trie = new Trie();
@@ -27,47 +22,22 @@ public class Main {
 
         System.out.println("Autocomplete for xyz:");
         System.out.println(trie.autocomplete("xyz"));
-    }
 
-    private static class Trie {
-        private final Node root = new Node();
+        trie.delete("apple");
 
-        void insert(String word) {
-            Node node = root;
-            for (char character : word.toCharArray()) {
-                node = node.children.computeIfAbsent(character, key -> new Node());
-            }
-            node.isWord = true;
-        }
+        trie.delete("orange");
 
-        List<String> autocomplete(String prefix) {
-            Node node = root;
-            for (char character : prefix.toCharArray()) {
-                node = node.children.get(character);
-                if (node == null) {
-                    return new ArrayList<>();
-                }
-            }
+        System.out.println(trie.search("apple"));
+        System.out.println(trie.search("app"));
+        System.out.println(trie.search("application"));
+        System.out.println(trie.autocomplete("app"));
 
-            List<String> matches = new ArrayList<>();
-            collect(node, new StringBuilder(prefix), matches);
-            return matches;
-        }
+        trie.insert("app");
+        trie.insert("apple");
+        trie.insert("application");
+        trie.insert("apt");
+        trie.insert("bat");
 
-        private void collect(Node node, StringBuilder word, List<String> matches) {
-            if (node.isWord) {
-                matches.add(word.toString());
-            }
-            for (Map.Entry<Character, Node> child : node.children.entrySet()) {
-                word.append(child.getKey());
-                collect(child.getValue(), word, matches);
-                word.deleteCharAt(word.length() - 1);
-            }
-        }
-
-        private static class Node {
-            private final Map<Character, Node> children = new TreeMap<>();
-            private boolean isWord;
-        }
+        System.out.println(trie.countWords());
     }
 }

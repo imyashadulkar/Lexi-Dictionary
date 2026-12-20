@@ -12,6 +12,10 @@ public class Trie {
     }
 
     public void insert(String word) {
+
+        if (word == null || word.isEmpty()) {
+            return;
+        }
         TrieNode current = root;
         for (char c : word.toCharArray()) {
 
@@ -26,6 +30,10 @@ public class Trie {
     }
 
     public boolean search(String word) {
+
+        if (word == null || word.isEmpty()) {
+            return false;
+        }
         TrieNode current = root;
         for (char c : word.toCharArray()) {
             if (!current.children.containsKey(c)) {
@@ -39,6 +47,10 @@ public class Trie {
     }
 
     public boolean startsWith(String prefix) {
+
+        if (prefix == null) {
+            return false;
+        }
         TrieNode current = root;
         for (char c : prefix.toCharArray()) {
 
@@ -54,6 +66,10 @@ public class Trie {
     }
 
     public List<String> autocomplete(String prefix) {
+
+        if (prefix == null) {
+            return new ArrayList<>();
+        }
         List<String> suggestions = new ArrayList<>();
         TrieNode current = root;
         for (char c : prefix.toCharArray()) {
@@ -84,5 +100,58 @@ public class Trie {
             // 3. Recursively explore the child
             dfs(child, word + ch, suggestions);
         }
+    }
+
+    public void delete(String word) {
+        delete(root, word, 0);
+    }
+
+    private boolean delete(TrieNode current, String word, int index) {
+
+        if (index == word.length()) {
+            if (!current.isEndOfWord) {
+                return false;
+            }
+
+            current.isEndOfWord = false;
+
+            return current.children.isEmpty();
+        }
+
+        char ch = word.charAt(index);
+
+        if (!current.children.containsKey(ch)) {
+            return false;
+        }
+
+        TrieNode child = current.children.get(ch);
+
+        boolean shouldDeleteChild = delete(child, word, index + 1);
+
+        if (shouldDeleteChild) {
+            current.children.remove(ch);
+        }
+        return !current.isEndOfWord && current.children.isEmpty();
+    }
+
+    public int countWords() {
+        return countWords(root);
+    }
+
+    private int countWords(TrieNode node) {
+
+        int count = 0;
+
+        // Count current node if it represents a complete word
+        if (node.isEndOfWord) {
+            count++;
+        }
+
+        // Explore all children
+        for (TrieNode child : node.children.values()) {
+            count += countWords(child);
+        }
+
+        return count;
     }
 }
