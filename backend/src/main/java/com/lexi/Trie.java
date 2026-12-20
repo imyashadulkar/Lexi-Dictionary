@@ -1,6 +1,7 @@
 package com.lexi;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -79,16 +80,16 @@ public class Trie {
             current = current.children.get(c);
         }
 
-        dfs(current, prefix, suggestions);
-
+        dfs(current, new StringBuilder(prefix), suggestions);
+        Collections.sort(suggestions);
         return suggestions;
     }
 
-    private void dfs(TrieNode node, String word, List<String> suggestions) {
+    private void dfs(TrieNode node, StringBuilder word, List<String> suggestions) {
 
         // 1. Check if the current word is complete
         if (node.isEndOfWord) {
-            suggestions.add(word);
+            suggestions.add(word.toString());
         }
 
         // 2. Explore all child nodes
@@ -96,9 +97,12 @@ public class Trie {
 
             char ch = entry.getKey();
             TrieNode child = entry.getValue();
+            word.append(ch);
 
-            // 3. Recursively explore the child
-            dfs(child, word + ch, suggestions);
+            dfs(child, word, suggestions);
+
+            word.deleteCharAt(word.length() - 1);
+
         }
     }
 
