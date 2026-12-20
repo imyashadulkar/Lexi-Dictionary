@@ -103,6 +103,9 @@ public class Trie {
     }
 
     public void delete(String word) {
+        if (word == null || word.isEmpty()) {
+            return;
+        }
         delete(root, word, 0);
     }
 
